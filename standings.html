@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14161a">
+<title>SQUADS — ИТОГОВЫЙ РЕЙТИНГ</title>
+<style>
+:root{
+  --bg:#14161a;--panel:#1c1f26;--header:#252830;--row:#1a1d24;--row-alt:#22262e;
+  --text:#f0f2f5;--muted:#9aa3b2;--accent:#f0c14b;--gold:#e8b923;--border:#2e3440;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+  min-height:100vh;background:radial-gradient(900px 500px at 70% 10%,rgba(80,80,90,.2),transparent 55%),linear-gradient(180deg,#1a1d24 0%,var(--bg) 100%);
+  color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;padding:24px 16px 40px;
+}
+.wrap{max-width:960px;margin:0 auto}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:20px}
+.brand{font-size:12px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:clamp(22px,4vw,34px);font-weight:800;letter-spacing:.02em;text-transform:uppercase;margin-top:4px}
+.sub{display:inline-block;margin-top:8px;padding:3px 10px;background:var(--accent);color:#1a1a1a;font-size:12px;font-weight:700;letter-spacing:.6px;text-transform:uppercase}
+.meta{text-align:right;color:var(--muted);font-size:13px}
+.table{
+  width:100%;border-collapse:collapse;background:var(--panel);border-radius:10px;overflow:hidden;
+  box-shadow:0 12px 40px rgba(0,0,0,.35);border:1px solid var(--border);
+}
+thead th{
+  background:var(--header);padding:12px 10px;font-size:11px;font-weight:700;letter-spacing:1px;
+  text-transform:uppercase;color:#fff;text-align:center;border-bottom:2px solid var(--accent);
+}
+thead th.team{text-align:left;padding-left:16px}
+thead th.pts{background:var(--accent);color:#1a1a1a}
+tbody td{
+  padding:11px 10px;text-align:center;font-weight:600;font-size:15px;border-bottom:1px solid rgba(0,0,0,.2);
+}
+tbody tr:nth-child(even){background:var(--row-alt)}
+tbody tr:nth-child(odd){background:var(--row)}
+tbody tr.rank-1{background:linear-gradient(90deg,#4a4224 0%,var(--row) 55%)}
+tbody tr.rank-2{background:linear-gradient(90deg,#3a3e48 0%,var(--row) 55%)}
+tbody tr.rank-3{background:linear-gradient(90deg,#4a3a28 0%,var(--row) 55%)}
+td.pos{font-weight:800;font-size:16px}
+tr.rank-1 td.pos{color:var(--gold)}
+tr.rank-2 td.pos{color:#e5e7eb}
+tr.rank-3 td.pos{color:#f0b27a}
+td.team{text-align:left;padding-left:16px;font-weight:700;max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+td.pts{background:rgba(240,193,75,.15);color:var(--accent);font-weight:800;font-size:16px}
+footer{text-align:center;color:#6b7280;font-size:12px;margin-top:20px}
+@media(max-width:560px){
+  tbody td,thead th{padding:8px 6px;font-size:13px}
+  td.team{max-width:140px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <div class="brand" id="brand"></div>
+      <h1 id="title"></h1>
+      <div class="sub" id="sub"></div>
+    </div>
+    <div class="meta" id="updated"></div>
+  </header>
+  <table class="table">
+    <thead>
+      <tr>
+        <th style="width:64px">POS</th>
+        <th class="team">TEAM</th>
+        <th style="width:90px">PLACE</th>
+        <th style="width:90px">KILLS</th>
+        <th class="pts" style="width:100px">TOTAL</th>
+      </tr>
+    </thead>
+    <tbody id="body"></tbody>
+  </table>
+  <footer>Статический снимок таблицы · обновите файл после матчей · GitHub Pages</footer>
+</div>
+<script>
+const DATA = {"generatedAt":"2026-12-12T11:35:00.015Z","tournamentType":"squad","maxTeams":16,"title":"SQUADS — ИТОГОВЫЙ РЕЙТИНГ","brand":"Ddoublechocolate","teams":[{"pos":1,"name":"200","total_points":0,"total_place_points":0,"total_kills":0},{"pos":2,"name":"BALABOLS","total_points":0,"total_place_points":0,"total_kills":0},{"pos":3,"name":"BDSM-team","total_points":0,"total_place_points":0,"total_kills":0},{"pos":4,"name":"Beyond","total_points":0,"total_place_points":0,"total_kills":0},{"pos":5,"name":"Crumbl Cookies","total_points":0,"total_place_points":0,"total_kills":0},{"pos":6,"name":"DateBaeee","total_points":0,"total_place_points":0,"total_kills":0},{"pos":7,"name":"DickPickmе","total_points":0,"total_place_points":0,"total_kills":0},{"pos":8,"name":"invalid squad","total_points":0,"total_place_points":0,"total_kills":0},{"pos":9,"name":"Kaifariki","total_points":0,"total_place_points":0,"total_kills":0},{"pos":10,"name":"LootGoblins","total_points":0,"total_place_points":0,"total_kills":0},{"pos":11,"name":"LOWTAB TEAM v2.0","total_points":0,"total_place_points":0,"total_kills":0},{"pos":12,"name":"Meatballs","total_points":0,"total_place_points":0,"total_kills":0},{"pos":13,"name":"NEVERM1SS","total_points":0,"total_place_points":0,"total_kills":0},{"pos":14,"name":"Pan Squad","total_points":0,"total_place_points":0,"total_kills":0},{"pos":15,"name":"VIBEEE","total_points":0,"total_place_points":0,"total_kills":0},{"pos":16,"name":"winordie","total_points":0,"total_place_points":0,"total_kills":0}]};
+function esc(s){
+  return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+document.getElementById('brand').textContent = DATA.brand || 'PUBG TOURNAMENT';
+document.getElementById('title').textContent = DATA.title || 'OVERALL SCOREBOARD';
+(function(){
+  const type = DATA.tournamentType || 'squad';
+  const label = type === 'duo' ? 'DUO · STANDINGS' : type === 'solo' ? 'SOLO · STANDINGS' : 'SQUAD · STANDINGS';
+  document.getElementById('sub').textContent = label + ' · ' + (DATA.teams||[]).length + ' teams';
+  if (DATA.generatedAt) {
+    try {
+      document.getElementById('updated').textContent = 'Updated ' + new Date(DATA.generatedAt).toLocaleString('ru-RU');
+    } catch(e) {}
+  }
+  const body = document.getElementById('body');
+  const teams = DATA.teams || [];
+  if (!teams.length) {
+    body.innerHTML = '<tr><td colspan="5" style="padding:24px;color:#9aa3b2">Нет данных</td></tr>';
+    return;
+  }
+  body.innerHTML = teams.map(function(t){
+    const pos = t.pos || 0;
+    const cls = pos === 1 ? ' rank-1' : pos === 2 ? ' rank-2' : pos === 3 ? ' rank-3' : '';
+    return '<tr class="' + cls.trim() + '">' +
+      '<td class="pos">' + String(pos).padStart(2,'0') + '</td>' +
+      '<td class="team" title="' + esc(t.name) + '">' + esc(t.name||'—') + '</td>' +
+      '<td>' + (t.total_place_points||0) + '</td>' +
+      '<td>' + (t.total_kills||0) + '</td>' +
+      '<td class="pts">' + (t.total_points||0) + '</td>' +
+    '</tr>';
+  }).join('');
+})();
+</script>
+</body>
+</html>
